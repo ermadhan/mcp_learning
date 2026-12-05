@@ -5,9 +5,6 @@ from typing import List
 from dotenv import load_dotenv
 import anthropic
 
-api_key = os.getenv("AI_CREDIT_KEY")
-base_url = os.getenv("AI_CREDIT_URL")
-
 PAPER_DIR = "papers"
 
 def search_papers(topic: str, max_results: int = 5) -> List[str]:
@@ -189,7 +186,7 @@ def execute_tool(tool_name, tool_args):
 load_dotenv() 
 client = anthropic.Anthropic(
     api_key = os.getenv("AI_CREDIT_KEY"),
-    base_url = os.getenv("AI_CREDIT_URL")
+    base_url = os.getenv("AI_CREDIT_URL").rstrip("/").removesuffix("/v1")
 )
 
 def process_query(query):
@@ -255,3 +252,6 @@ def chat_loop():
             print("\n")
         except Exception as e:
             print(f"\nError: {str(e)}")
+
+if __name__ == "__main__":
+    chat_loop()
